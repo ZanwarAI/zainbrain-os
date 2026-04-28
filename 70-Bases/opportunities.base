@@ -1,0 +1,50 @@
+filters:
+  and:
+    - 'file.inFolder("20-Areas/career")'
+    - 'type == "opportunity"'
+    - 'status != "closed-won"'
+    - 'status != "closed-lost"'
+
+formulas:
+  daysLeft: 'if(deadline, (date(deadline) - today()).days, "")'
+  urgency: 'if(deadline, if(date(deadline) < today(), "OVERDUE", if((date(deadline) - today()).days < 7, "this week", if((date(deadline) - today()).days < 30, "this month", "later"))), "")'
+
+properties:
+  category:
+    displayName: "Category"
+  status:
+    displayName: "Status"
+  deadline:
+    displayName: "Deadline"
+  priority:
+    displayName: "Priority"
+  formula.daysLeft:
+    displayName: "Days Left"
+  formula.urgency:
+    displayName: "Urgency"
+
+summaries: {}
+
+views:
+  - type: table
+    name: "Active Pipeline"
+    order:
+      - file.name
+      - category
+      - status
+      - deadline
+      - formula.daysLeft
+      - formula.urgency
+      - priority
+    groupBy:
+      property: deadline
+      direction: ASC
+  - type: cards
+    name: "By Status"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - deadline
+      - formula.urgency

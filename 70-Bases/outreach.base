@@ -1,0 +1,41 @@
+filters:
+  and:
+    - 'file.inFolder("00-Inbox")'
+    - 'type == "outreach"'
+
+properties:
+  status:
+    displayName: "Status"
+  channel:
+    displayName: "Channel"
+  target:
+    displayName: "Target"
+  drafted_date:
+    displayName: "Drafted"
+  sent_date:
+    displayName: "Sent"
+
+summaries: {}
+
+views:
+  - type: table
+    name: "Outreach Queue"
+    order:
+      - file.name
+      - target
+      - channel
+      - status
+      - drafted_date
+      - sent_date
+    groupBy:
+      property: file.mtime
+      direction: DESC
+  - type: cards
+    name: "By Status"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - target
+      - channel

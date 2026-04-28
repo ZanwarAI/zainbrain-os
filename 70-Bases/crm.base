@@ -1,0 +1,41 @@
+summaries: {}
+filters:
+  and:
+    - file.inFolder("50-Contacts")
+    - stage != "do-not-contact"
+formulas:
+  daysSinceContact: if(last_contact, (today() - date(last_contact)).days, "")
+  needsFollowUp: if(last_contact, (today() - date(last_contact)).days > 14, false)
+properties:
+  stage:
+    displayName: Stage
+  company:
+    displayName: Company
+  last_contact:
+    displayName: Last Contact
+  formula.daysSinceContact:
+    displayName: Days Since Contact
+  formula.needsFollowUp:
+    displayName: Needs Follow-Up
+views:
+  - type: table
+    name: Follow-Up Radar
+    groupBy:
+      property: formula.daysSinceContact
+      direction: DESC
+    order:
+      - file.name
+      - stage
+      - company
+      - last_contact
+      - formula.daysSinceContact
+      - formula.needsFollowUp
+  - type: cards
+    name: Pipeline
+    groupBy:
+      property: stage
+      direction: ASC
+    order:
+      - file.name
+      - company
+      - last_contact

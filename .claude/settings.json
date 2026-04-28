@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && git add -A && git commit -m \"vault: session update $(date +%Y-%m-%d)\" --allow-empty 2>/dev/null && git push 2>/dev/null; true"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+filters:
+  and:
+    - 'file.inFolder("10-Projects")'
+    - 'type == "project"'
+
+formulas:
+  daysLeft: 'if(deadline, (date(deadline) - today()).days, "")'
+  isOverdue: 'if(deadline, date(deadline) < today(), false)'
+
+properties:
+  status:
+    displayName: "Status"
+  progress:
+    displayName: "Progress %"
+  domain:
+    displayName: "Domain"
+  deadline:
+    displayName: "Deadline"
+  formula.daysLeft:
+    displayName: "Days Left"
+  formula.isOverdue:
+    displayName: "Overdue"
+
+summaries: {}
+
+views:
+  - type: table
+    name: "All Projects"
+    order:
+      - file.name
+      - status
+      - progress
+      - domain
+      - deadline
+      - url
+    groupBy:
+      property: progress
+      direction: DESC
+  - type: cards
+    name: "By Status"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - progress
+      - domain
